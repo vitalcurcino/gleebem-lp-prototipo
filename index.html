@@ -1,0 +1,1151 @@
+﻿<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gleebem - Hub de SaÃƒÂºde Digital</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#123E88',
+              'navy-dark': '#0D2B5E',
+              'charcoal': '#1A2B4A',
+              blue: '#1E6DEB',
+              teal: '#23B5A7',
+              surface: '#F4F6FA',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            'card': '16px',
+            'btn': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography">
+    .underline-teal {
+      position: relative;
+      display: inline-block;
+    }
+    .underline-teal::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background-color: #23B5A7;
+    }
+    .partner-marquee {
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+    .partner-track {
+      display: flex;
+      width: max-content;
+      animation: partner-scroll 24s linear infinite;
+    }
+    .partner-track.reverse {
+      animation-direction: reverse;
+      animation-duration: 28s;
+    }
+    .partner-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 140px;
+      height: 72px;
+      padding: 0 28px;
+      border: 1px solid rgba(18, 62, 136, 0.08);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      color: #3c5a78;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 20px 50px rgba(18, 43, 94, 0.08);
+      backdrop-filter: blur(10px);
+      flex: 0 0 auto;
+    }
+    .partner-logo-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 156px;
+      height: 84px;
+      padding: 16px 20px;
+      border: 1px solid rgba(18, 62, 136, 0.08);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(18, 43, 94, 0.08);
+      backdrop-filter: blur(10px);
+      flex: 0 0 auto;
+    }
+    .partner-logo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+    @media (max-width: 640px) {
+      .partner-logo-card {
+        width: 126px;
+        height: 72px;
+        padding: 12px 16px;
+        border-radius: 22px;
+      }
+    }
+    @keyframes partner-scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+    .proof-testimonials {
+      margin-top: 24px;
+      display: grid;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .proof-testimonials-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(280px, 1fr);
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .proof-testimonials-track::-webkit-scrollbar {
+      display: none;
+    }
+    .proof-testimonial-card {
+      scroll-snap-align: start;
+      min-height: 100%;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .proof-testimonial-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(18, 43, 94, 0.18);
+      box-shadow: 0 24px 48px rgba(24, 36, 79, 0.12);
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 620ms ease, transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    [data-reveal].reveal-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    [data-reveal="soft"] {
+      transform: translateY(18px);
+    }
+    [data-reveal="left"] {
+      transform: translateX(-28px);
+    }
+    [data-reveal="right"] {
+      transform: translateX(28px);
+    }
+    [data-reveal="zoom"] {
+      transform: translateY(18px) scale(0.96);
+    }
+    .motion-card {
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .motion-card:hover {
+      transform: translateY(-4px);
+    }
+    .motion-button {
+      transition: transform 180ms ease, box-shadow 220ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    .motion-button:hover {
+      transform: translateY(-2px);
+    }
+    .motion-button:active {
+      transform: translateY(0);
+    }
+    .faq-answer {
+      overflow: hidden;
+      height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: height 240ms ease, opacity 200ms ease, transform 240ms ease;
+    }
+    .proof-rating {
+      color: #12b8c8;
+      font-size: 15px;
+      letter-spacing: 0.26em;
+    }
+    .proof-tag {
+      border: 1px solid rgba(18, 43, 94, 0.1);
+      background: #f2f7fb;
+      border-radius: 999px;
+      color: #5a7896;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      padding: 10px 14px;
+    }
+    @media (min-width: 1024px) {
+      .proof-testimonials {
+        grid-template-columns: 280px minmax(0, 1fr);
+      }
+      .proof-testimonials-track {
+        grid-auto-columns: minmax(320px, 1fr);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal],
+      .motion-card,
+      .motion-button,
+      .faq-answer,
+      .partner-track,
+      .proof-testimonial-card {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-brand-navy antialiased">
+<!-- BEGIN: Navigation -->
+<nav class="bg-brand-navy py-4 md:py-6 sticky top-0 z-50">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex justify-between items-center gap-4">
+<div class="flex items-center">
+<img alt="Gleebem" class="h-8 md:h-9 w-auto" src="./assets/logo-gleebem-horizontal-branca.png"/>
+</div>
+<div class="hidden md:flex items-center space-x-8 text-white text-sm font-medium">
+<a class="hover:text-brand-teal transition" href="#">Solu&ccedil;&otilde;es</a>
+<a class="hover:text-brand-teal transition" href="#">Diferenciais</a>
+<a class="hover:text-brand-teal transition" href="#">Empresa</a>
+<a class="bg-brand-blue text-white px-6 py-2 rounded-btn hover:bg-opacity-90 transition" href="#">Falar com Especialista</a>
+</div>
+<a class="md:hidden bg-brand-blue text-white px-4 py-2 text-sm font-semibold rounded-btn whitespace-nowrap" href="#">Especialista</a>
+</div>
+</nav>
+<!-- END: Navigation -->
+<!-- BEGIN: Hero -->
+<header class="bg-brand-navy pt-14 md:pt-20 pb-16 md:pb-24 overflow-hidden relative border-b border-white/5">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 grid md:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] gap-12 md:gap-14 items-center lg:items-stretch">
+<!-- Left Content -->
+<div class="text-center md:text-left flex flex-col justify-center h-full max-w-[560px]" data-purpose="hero-content">
+<span class="inline-flex self-center md:self-start bg-brand-teal/16 text-brand-teal font-semibold text-[10px] md:text-[11px] uppercase tracking-[0.22em] px-3.5 py-2 rounded-full mb-8 border border-brand-teal/24 shadow-[0_10px_24px_rgba(0,0,0,0.08)]">
+          Benef&iacute;cio de sa&uacute;de online para empresas
+        </span>
+<h1 class="text-white text-[2.5rem] sm:text-5xl md:text-[4rem] font-extrabold leading-[0.98] tracking-[-0.04em] mb-8 max-w-[11ch] mx-auto md:mx-0">
+          Cuidado r&aacute;pido para o colaborador.<br/><span class="text-white/86">Mais controle para a empresa.</span>
+        </h1>
+<p class="text-white text-base sm:text-lg md:text-[1.15rem] mb-12 md:mb-14 max-w-[52ch] leading-[1.8] mx-auto md:mx-0">
+          A Gleebem re&uacute;ne pronto atendimento digital, agendamentos e gest&atilde;o da opera&ccedil;&atilde;o em uma experi&ecirc;ncia simples de usar. Sua empresa amplia o acesso ao cuidado, aumenta a ades&atilde;o ao benef&iacute;cio e ganha mais visibilidade da jornada de sa&uacute;de.
+        </p>
+<div class="flex flex-col sm:flex-row sm:flex-wrap gap-4 md:gap-5">
+<button class="w-full sm:w-auto bg-brand-blue text-white font-bold py-4 px-8 rounded-btn shadow-[0_18px_36px_rgba(30,109,235,0.28)] hover:shadow-lg hover:shadow-brand-blue/20 transition-all">
+            Agendar demonstra&ccedil;&atilde;o
+          </button>
+<button class="w-full sm:w-auto border-2 border-white/82 text-white font-bold py-4 px-8 rounded-btn hover:bg-white/10 transition-all">
+            Falar com especialista
+          </button>
+</div>
+</div>
+<!-- Right Content (Visual) -->
+<div class="relative h-[360px] sm:h-[420px] lg:h-[600px] flex items-center justify-end" data-purpose="hero-visual">
+<div class="relative w-full h-full rounded-card overflow-hidden shadow-2xl border border-white/10">
+<img alt="Professional using Gleebem health platform" class="w-full h-full object-cover object-[62%_center] md:object-center" src="./assets/hero-professional.png"/>
+<div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-transparent to-transparent opacity-40"></div>
+<div class="absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+</div>
+<div class="absolute -left-6 bottom-12 bg-white/12 p-4 rounded-card shadow-xl hidden md:block border border-white/22 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-brand-teal/10 rounded-full flex items-center justify-center">
+<svg class="w-6 h-6 text-brand-teal" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="text-[10px] text-white/70 uppercase font-bold tracking-[0.18em]">Confian&ccedil;a</p>
+<p class="text-sm font-bold text-white">Atendimento humanizado</p>
+<p class="mt-1 text-xs leading-5 text-white max-w-[180px]">Acolhimento r&aacute;pido com orienta&ccedil;&atilde;o clara desde o primeiro contato.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- END: Hero -->
+<!-- BEGIN: App Experience -->
+<section class="relative overflow-hidden border-b border-gray-100 bg-white py-16 md:py-24">
+<div class="absolute inset-x-0 top-0 h-32 bg-[radial-gradient(circle_at_top,rgba(35,181,167,0.12),transparent_68%)]"></div>
+<div class="max-w-[1120px] mx-auto px-4 sm:px-6">
+<div class="text-center">
+<span class="inline-flex items-center rounded-full border border-brand-teal/15 bg-brand-teal/8 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-brand-teal">App Gleebem</span>
+<h2 class="mx-auto mt-6 max-w-[980px] text-4xl font-black leading-[0.98] tracking-[-0.04em] text-brand-navy md:text-6xl">
+Com o app Gleebem, tenha acesso a <span class="bg-gradient-to-r from-[#12b8c8] via-[#1E6DEB] to-[#23B5A7] bg-clip-text text-transparent">experi&ecirc;ncia completa de sa&uacute;de</span> a poucos cliques
+</h2>
+<p class="mx-auto mt-6 max-w-[760px] text-base leading-8 text-slate-600 md:text-xl">
+Centralize telemedicina, orienta&ccedil;&atilde;o, agendamentos e acompanhamento da jornada em uma experi&ecirc;ncia digital simples para colaboradores e dependentes.
+</p>
+<a class="mt-8 inline-flex min-h-[56px] items-center justify-center rounded-[20px] bg-brand-navy px-7 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(18,43,94,0.18)] transition hover:bg-brand-navy-dark" href="#">Veja como funciona</a>
+</div>
+<div class="relative mt-14 md:mt-16 md:mb-16">
+<div class="absolute left-1/2 top-[6%] h-40 w-40 -translate-x-1/2 rounded-full bg-brand-teal/20 blur-3xl"></div>
+<div class="absolute left-[12%] top-[22%] hidden h-28 w-28 rounded-full bg-[#dff8f4] blur-2xl md:block"></div>
+<div class="absolute right-[12%] top-[24%] hidden h-28 w-28 rounded-full bg-[#dce9ff] blur-2xl md:block"></div>
+<div class="relative mx-auto flex max-w-[940px] justify-center">
+<div class="absolute left-[2%] top-[14%] hidden w-[210px] rounded-[28px] border border-brand-navy/10 bg-white/92 p-5 text-left shadow-[0_22px_48px_rgba(18,43,94,0.10)] backdrop-blur md:block">
+<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">Acesso imediato</p>
+<p class="mt-3 text-lg font-bold leading-snug text-brand-navy">Telemedicina e orienta&ccedil;&atilde;o no app com jornada simples.</p>
+<p class="mt-3 text-sm leading-6 text-slate-500">Do primeiro acesso ao cuidado recorrente, tudo acontece em poucos passos.</p>
+</div>
+<div class="relative z-10 w-full max-w-[280px] md:max-w-[320px]">
+<div class="rounded-[42px] border border-brand-navy/8 bg-[linear-gradient(180deg,#f8fbff_0%,#eef6ff_100%)] p-4 shadow-[0_35px_90px_rgba(18,43,94,0.18)]">
+<div class="overflow-hidden rounded-[34px] bg-white">
+<img alt="Tela do app Gleebem" class="w-full h-auto object-contain" src="./assets/app-story-mockup.png"/>
+</div>
+</div>
+</div>
+<div class="absolute right-[3%] top-[16%] hidden w-[196px] rounded-[24px] border border-brand-navy/10 bg-white/92 p-4 text-left shadow-[0_22px_48px_rgba(18,43,94,0.10)] backdrop-blur md:block">
+<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">Experi&ecirc;ncia completa</p>
+<p class="mt-2 text-base font-bold leading-snug text-brand-navy">Consultas, encaminhamentos e hist&oacute;rico de cuidado no mesmo lugar.</p>
+<p class="mt-2 text-sm leading-5 text-slate-500">Uma experi&ecirc;ncia mais fluida para o usu&aacute;rio e menos atrito operacional para a empresa.</p>
+</div>
+</div>
+<div class="mt-10 grid gap-4 text-left sm:grid-cols-3">
+<div class="rounded-[24px] border border-brand-navy/8 bg-[#f8fbfe] p-5 shadow-[0_16px_36px_rgba(18,43,94,0.06)]">
+<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">Jornada fluida</p>
+<p class="mt-3 text-base font-semibold leading-7 text-brand-navy">7 cliques para estar no consult&oacute;rio m&eacute;dico virtual.</p>
+</div>
+<div class="rounded-[24px] border border-brand-navy/8 bg-[#f8fbfe] p-5 shadow-[0_16px_36px_rgba(18,43,94,0.06)]">
+<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">Cuidado cont&iacute;nuo</p>
+<p class="mt-3 text-base font-semibold leading-7 text-brand-navy">M&eacute;dicos dispon&iacute;veis 24/7.</p>
+</div>
+<div class="rounded-[24px] border border-brand-navy/8 bg-[#f8fbfe] p-5 shadow-[0_16px_36px_rgba(18,43,94,0.06)]">
+<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">Escala operacional</p>
+<p class="mt-3 text-base font-semibold leading-7 text-brand-navy">Uma experi&ecirc;ncia digital consistente para ampliar acesso sem aumentar a complexidade.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: App Experience -->
+<!-- BEGIN: Social Proof Marquee -->
+<section class="bg-white py-16 md:py-24">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+<div class="rounded-[32px] border border-brand-navy/10 bg-gradient-to-br from-[#eef4fa] via-white to-[#e8f1fb] p-4 md:p-6 shadow-[0_30px_80px_rgba(24,36,79,0.10)]">
+<div class="max-w-[1080px] mx-auto grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-5 lg:gap-6 items-center">
+<div class="rounded-[24px] border border-brand-navy/10 bg-gradient-to-br from-brand-navy to-brand-navy-dark p-8 md:p-10 shadow-[0_24px_60px_rgba(24,36,79,0.18)] max-w-[460px] w-full mx-auto lg:mx-0">
+<p class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.28em] text-brand-teal mb-5">Prova Social</p>
+<h2 class="text-4xl md:text-6xl font-black text-white leading-none">+500</h2>
+<p class="mt-4 text-xl md:text-2xl font-semibold leading-snug text-white">
+empresas confiam na <span class="text-brand-teal">Gleebem</span>
+</p>
+<p class="mt-5 text-sm md:text-base leading-relaxed text-white max-w-md">
+Empresas de diversos segmentos usam a Gleebem para ampliar o acesso ao cuidado, reduzir atritos na opera&ccedil;&atilde;o e entregar uma experi&ecirc;ncia de sa&uacute;de mais fluida e eficiente.
+</p>
+</div>
+<div class="rounded-[24px] border border-brand-navy/10 bg-[#edf4fb] p-4 md:p-5 shadow-[0_24px_60px_rgba(24,36,79,0.12)] w-full max-w-[560px] mx-auto overflow-hidden">
+<div class="partner-marquee space-y-4">
+<div class="partner-track gap-5 md:gap-6">
+<span class="partner-logo-card"><img alt="AD" src="./assets/AD.png"/></span>
+<span class="partner-logo-card"><img alt="Banese" src="./assets/banese logo.png"/></span>
+<span class="partner-logo-card"><img alt="CAB" src="./assets/CAB.png"/></span>
+<span class="partner-logo-card"><img alt="Mendoa" src="./assets/mendoa.png"/></span>
+<span class="partner-logo-card"><img alt="Minas Telecom" src="./assets/minas telecom.png"/></span>
+<span class="partner-logo-card"><img alt="Mulvy" src="./assets/mulvy.png"/></span>
+<span class="partner-logo-card"><img alt="Pixbet" src="./assets/pixbet.png"/></span>
+<span class="partner-logo-card"><img alt="SE Promotora" src="./assets/se promotora.png"/></span>
+<span class="partner-logo-card"><img alt="TOP CONTA" src="./assets/TOP CONTA.png"/></span>
+<span class="partner-logo-card"><img alt="Viver de IA" src="./assets/viver de ia.png"/></span>
+<span class="partner-logo-card"><img alt="AD" src="./assets/AD.png"/></span>
+<span class="partner-logo-card"><img alt="Banese" src="./assets/banese logo.png"/></span>
+<span class="partner-logo-card"><img alt="CAB" src="./assets/CAB.png"/></span>
+<span class="partner-logo-card"><img alt="Mendoa" src="./assets/mendoa.png"/></span>
+<span class="partner-logo-card"><img alt="Minas Telecom" src="./assets/minas telecom.png"/></span>
+</div>
+<div class="partner-track reverse gap-5 md:gap-6">
+<span class="partner-logo-card"><img alt="Mendoa" src="./assets/mendoa.png"/></span>
+<span class="partner-logo-card"><img alt="CAB" src="./assets/CAB.png"/></span>
+<span class="partner-logo-card"><img alt="Pixbet" src="./assets/pixbet.png"/></span>
+<span class="partner-logo-card"><img alt="Banese" src="./assets/banese logo.png"/></span>
+<span class="partner-logo-card"><img alt="TOP CONTA" src="./assets/TOP CONTA.png"/></span>
+<span class="partner-logo-card"><img alt="Viver de IA" src="./assets/viver de ia.png"/></span>
+<span class="partner-logo-card"><img alt="Minas Telecom" src="./assets/minas telecom.png"/></span>
+<span class="partner-logo-card"><img alt="Mulvy" src="./assets/mulvy.png"/></span>
+<span class="partner-logo-card"><img alt="AD" src="./assets/AD.png"/></span>
+<span class="partner-logo-card"><img alt="SE Promotora" src="./assets/se promotora.png"/></span>
+<span class="partner-logo-card"><img alt="Mendoa" src="./assets/mendoa.png"/></span>
+<span class="partner-logo-card"><img alt="CAB" src="./assets/CAB.png"/></span>
+<span class="partner-logo-card"><img alt="Pixbet" src="./assets/pixbet.png"/></span>
+<span class="partner-logo-card"><img alt="Banese" src="./assets/banese logo.png"/></span>
+<span class="partner-logo-card"><img alt="TOP CONTA" src="./assets/TOP CONTA.png"/></span>
+</div>
+<div class="partner-track gap-5 md:gap-6">
+<span class="partner-logo-card"><img alt="SE Promotora" src="./assets/se promotora.png"/></span>
+<span class="partner-logo-card"><img alt="Minas Telecom" src="./assets/minas telecom.png"/></span>
+<span class="partner-logo-card"><img alt="Banese" src="./assets/banese logo.png"/></span>
+<span class="partner-logo-card"><img alt="Pixbet" src="./assets/pixbet.png"/></span>
+<span class="partner-logo-card"><img alt="CAB" src="./assets/CAB.png"/></span>
+<span class="partner-logo-card"><img alt="TOP CONTA" src="./assets/TOP CONTA.png"/></span>
+<span class="partner-logo-card"><img alt="Viver de IA" src="./assets/viver de ia.png"/></span>
+<span class="partner-logo-card"><img alt="Mulvy" src="./assets/mulvy.png"/></span>
+<span class="partner-logo-card"><img alt="AD" src="./assets/AD.png"/></span>
+<span class="partner-logo-card"><img alt="Mendoa" src="./assets/mendoa.png"/></span>
+<span class="partner-logo-card"><img alt="SE Promotora" src="./assets/se promotora.png"/></span>
+<span class="partner-logo-card"><img alt="Minas Telecom" src="./assets/minas telecom.png"/></span>
+<span class="partner-logo-card"><img alt="Banese" src="./assets/banese logo.png"/></span>
+<span class="partner-logo-card"><img alt="Pixbet" src="./assets/pixbet.png"/></span>
+<span class="partner-logo-card"><img alt="CAB" src="./assets/CAB.png"/></span>
+</div>
+</div>
+</div>
+</div>
+<div class="proof-testimonials">
+<div class="rounded-[24px] border border-brand-navy/10 bg-gradient-to-b from-[#dbe7f3] to-[#edf4fb] p-6 md:p-7 shadow-[0_20px_50px_rgba(77,100,135,0.16)] flex flex-col justify-between">
+<div>
+<p class="text-2xl md:text-[28px] leading-tight font-medium text-brand-navy">Nossa comunidade recomenda</p>
+<div class="mt-8 rounded-[20px] bg-white/80 border border-white/80 p-5 shadow-[0_16px_36px_rgba(18,43,94,0.08)]">
+<p class="text-[24px] leading-[24px] font-bold text-brand-navy">NPS &gt; 90</p>
+<p class="mt-3 text-[11px] leading-[14px] text-[#5a7896]">NPS (Net Promoter Score)</p>
+<p class="text-[11px] leading-[14px] text-[#5a7896]">&eacute; o &iacute;ndice de recomenda&ccedil;&atilde;o e lealdade.</p>
+</div>
+</div>
+<div class="mt-8 flex items-center gap-2">
+<button class="proof-prev w-10 h-10 rounded-full bg-brand-navy text-white text-lg font-bold" type="button" aria-label="Depoimento anterior">&#8249;</button>
+<button class="proof-next w-10 h-10 rounded-full bg-brand-blue text-white text-lg font-bold" type="button" aria-label="Pr&oacute;ximo depoimento">&#8250;</button>
+</div>
+</div>
+<div class="rounded-[24px] border border-brand-navy/10 bg-white p-4 md:p-5 shadow-[0_20px_50px_rgba(77,100,135,0.14)] overflow-hidden">
+<div class="proof-testimonials-track" data-proof-track>
+<article class="proof-testimonial-card rounded-[24px] bg-[#fafcff] border border-[#d9e3ee] p-5 md:p-6 shadow-[0_18px_40px_rgba(24,36,79,0.08)]">
+<div class="flex items-center gap-4">
+<img alt="Michelle W. Dentes" class="w-16 h-16 rounded-full object-cover bg-white" src="https://framerusercontent.com/images/Gb14fJkJNENNUIclNG1WMXcQHwc.png?width=160&amp;height=160"/>
+<div>
+<p class="font-bold text-brand-navy">Michelle W. Dentes</p>
+<p class="text-sm text-[#7d98b2]">Diretora de Gente e Gest&atilde;o da Afya</p>
+</div>
+</div>
+<div class="mt-6">
+<h3 class="text-2xl font-bold leading-tight text-brand-navy">"No final do dia, &eacute; sobre resultado."</h3>
+<p class="mt-4 text-[15px] leading-7 text-[#7d98b2]">A Gleebem se tornou parte da rotina do time. Quando algu&eacute;m n&atilde;o est&aacute; bem, a plataforma j&aacute; entra na conversa. Nosso indicador de afastamento segue baixo e a expectativa &eacute; reduzir ainda mais.</p>
+</div>
+<div class="mt-6 flex items-center justify-between gap-4">
+<div aria-label="5 estrelas" class="proof-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<span class="proof-tag">Case RH</span>
+</div>
+</article>
+<article class="proof-testimonial-card rounded-[24px] bg-[#fafcff] border border-[#d9e3ee] p-5 md:p-6 shadow-[0_18px_40px_rgba(24,36,79,0.08)]">
+<div class="flex items-center gap-4">
+<img alt="Dr. Altemir Ferro Corr&ecirc;a" class="w-16 h-16 rounded-full object-cover bg-white" src="https://framerusercontent.com/images/UGSf6eAkAlHyrUSKFLqhKfH3Wys.jpeg?width=160&amp;height=160"/>
+<div>
+<p class="font-bold text-brand-navy">Dr. Altemir Ferro Corr&ecirc;a</p>
+<p class="text-sm text-[#7d98b2]">Diretor de Sa&uacute;de do Trabalhador</p>
+</div>
+</div>
+<div class="mt-6">
+<h3 class="text-2xl font-bold leading-tight text-brand-navy">"O suporte emocional que os colaboradores precisavam"</h3>
+<p class="mt-4 text-[15px] leading-7 text-[#7d98b2]">Precis&aacute;vamos de uma solu&ccedil;&atilde;o acess&iacute;vel para terapia e acompanhamento remoto. A experi&ecirc;ncia trouxe praticidade para o time e garantiu o cuidado emocional necess&aacute;rio sem atrito operacional.</p>
+</div>
+<div class="mt-6 flex items-center justify-between gap-4">
+<div aria-label="5 estrelas" class="proof-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<span class="proof-tag">Case Sa&uacute;de</span>
+</div>
+</article>
+<article class="proof-testimonial-card rounded-[24px] bg-[#fafcff] border border-[#d9e3ee] p-5 md:p-6 shadow-[0_18px_40px_rgba(24,36,79,0.08)]">
+<div class="flex items-center gap-4">
+<img alt="Ana Beatriz Rodrigues" class="w-16 h-16 rounded-full object-cover bg-white" src="https://framerusercontent.com/images/8hVpX1s49Y1whn38V96eZ0L9Q.png?width=160&amp;height=160"/>
+<div>
+<p class="font-bold text-brand-navy">Ana Beatriz Rodrigues</p>
+<p class="text-sm text-[#7d98b2]">Paciente Gleebem</p>
+</div>
+</div>
+<div class="mt-6">
+<h3 class="text-2xl font-bold leading-tight text-brand-navy">"Tem sido essencial para meu bem-estar"</h3>
+<p class="mt-4 text-[15px] leading-7 text-[#7d98b2]">Fa&ccedil;o as sess&otilde;es online com praticidade e seguran&ccedil;a. A plataforma &eacute; simples de usar, os lembretes ajudam no acompanhamento e o cuidado digital ficou realmente presente na minha rotina.</p>
+</div>
+<div class="mt-6 flex items-center justify-between gap-4">
+<div aria-label="5 estrelas" class="proof-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<span class="proof-tag">Paciente</span>
+</div>
+</article>
+<article class="proof-testimonial-card rounded-[24px] bg-[#fafcff] border border-[#d9e3ee] p-5 md:p-6 shadow-[0_18px_40px_rgba(24,36,79,0.08)]">
+<div class="flex items-center gap-4">
+<img alt="Dra. Ana Luisa Credidio" class="w-16 h-16 rounded-full object-cover bg-white" src="https://framerusercontent.com/images/vTYkyQgAwgBGLxI7cDysk2OQ4.png?width=160&amp;height=160"/>
+<div>
+<p class="font-bold text-brand-navy">Dra. Ana Luisa Credidio</p>
+<p class="text-sm text-[#7d98b2]">CRM-SP 18384-1</p>
+</div>
+</div>
+<div class="mt-6">
+<h3 class="text-2xl font-bold leading-tight text-brand-navy">"Qualidade assistencial e suporte de gest&atilde;o"</h3>
+<p class="mt-4 text-[15px] leading-7 text-[#7d98b2]">A escolha foi natural pela consist&ecirc;ncia cl&iacute;nica, tecnologia de ponta e bom suporte de gest&atilde;o. O resultado &eacute; uma opera&ccedil;&atilde;o mais segura e uma experi&ecirc;ncia superior tanto para o profissional quanto para o paciente.</p>
+</div>
+<div class="mt-6 flex items-center justify-between gap-4">
+<div aria-label="5 estrelas" class="proof-rating">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<span class="proof-tag">Corpo Cl&iacute;nico</span>
+</div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Social Proof Marquee -->
+<!-- BEGIN: How It Works -->
+<section class="bg-brand-surface py-16 md:py-24">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+<div class="mx-auto max-w-[960px] text-center">
+<span class="inline-flex items-center rounded-full border border-brand-teal/15 bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-brand-teal shadow-[0_12px_30px_rgba(18,43,94,0.05)]">Como funciona</span>
+<h2 class="mt-6 text-3xl font-black leading-tight tracking-[-0.03em] text-brand-navy md:text-5xl">Uma opera&ccedil;&atilde;o simples para implantar, ativar e acompanhar o cuidado digital</h2>
+<p class="mx-auto mt-5 max-w-[720px] text-base leading-8 text-[#6b8098] md:text-lg">Da entrada da base ao uso recorrente do app, a Gleebem estrutura uma jornada clara para RH e operadoras.</p>
+</div>
+<div class="relative mt-12 md:mt-16">
+<div class="absolute left-[16%] right-[16%] top-[44px] hidden h-px bg-[linear-gradient(90deg,rgba(35,181,167,0),rgba(35,181,167,0.55),rgba(35,181,167,0))] lg:block"></div>
+<div class="grid gap-6 lg:grid-cols-3">
+<article class="relative overflow-hidden rounded-[28px] border border-brand-navy/8 bg-white p-7 md:p-8 shadow-[0_24px_50px_rgba(18,43,94,0.07)]">
+<div class="flex items-center justify-between gap-4">
+<span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-teal/12 text-sm font-black text-brand-teal">01</span>
+<svg class="h-8 w-8 text-brand-teal" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="mt-8 text-2xl font-black leading-tight text-brand-navy">Implanta&ccedil;&atilde;o &aacute;gil</h3>
+<p class="mt-4 text-base leading-7 text-[#6b8098]">Suba a base de colaboradores, organize acessos e coloque a opera&ccedil;&atilde;o no ar sem fric&ccedil;&atilde;o para o time interno.</p>
+</article>
+<article class="relative overflow-hidden rounded-[28px] border border-brand-navy/8 bg-[linear-gradient(180deg,#123E88_0%,#0D2B5E_100%)] p-7 md:p-8 shadow-[0_28px_60px_rgba(18,43,94,0.18)]">
+<div class="flex items-center justify-between gap-4">
+<span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/12 text-sm font-black text-white">02</span>
+<svg class="h-8 w-8 text-brand-teal" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="mt-8 text-2xl font-black leading-tight text-white">Ativa&ccedil;&atilde;o imediata</h3>
+<p class="mt-4 text-base leading-7 text-white">O colaborador baixa o app, acessa a jornada de cuidado e encontra m&eacute;dicos dispon&iacute;veis por chat ou v&iacute;deo 24/7.</p>
+</article>
+<article class="relative overflow-hidden rounded-[28px] border border-brand-navy/8 bg-white p-7 md:p-8 shadow-[0_24px_50px_rgba(18,43,94,0.07)]">
+<div class="flex items-center justify-between gap-4">
+<span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-teal/12 text-sm font-black text-brand-teal">03</span>
+<svg class="h-8 w-8 text-brand-teal" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="mt-8 text-2xl font-black leading-tight text-brand-navy">Gest&atilde;o com visibilidade</h3>
+<p class="mt-4 text-base leading-7 text-[#6b8098]">Acompanhe engajamento, uso da plataforma e sinais da sa&uacute;de populacional em uma vis&atilde;o executiva objetiva.</p>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- END: How It Works -->
+<!-- BEGIN: Differentials -->
+<section class="bg-brand-navy py-16 md:py-24">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+<div class="mx-auto max-w-[920px] text-center">
+<span class="inline-flex items-center rounded-full border border-white/16 bg-white/8 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#8fe9e1]">ROI do benef&iacute;cio</span>
+<h2 class="mt-6 text-3xl font-black leading-tight tracking-[-0.03em] text-white md:text-5xl">Um benef&iacute;cio que gera valor para o colaborador e retorno para a empresa</h2>
+<p class="mx-auto mt-5 max-w-[720px] text-base leading-8 text-white md:text-lg">A Gleebem ajuda a reduzir impactos que pesam na opera&ccedil;&atilde;o e sustentar uma rotina mais saud&aacute;vel, est&aacute;vel e produtiva.</p>
+</div>
+<div class="mt-12 grid gap-5 md:mt-16 sm:grid-cols-2 xl:grid-cols-4">
+<article class="group relative min-h-[430px] overflow-hidden rounded-[28px] border border-white/10 bg-brand-navy shadow-[0_24px_60px_rgba(6,18,40,0.18)]">
+<div aria-hidden="true" class="absolute inset-0 bg-[url('./imagens/roi-absenteismo.png')] bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"></div>
+<div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,40,0.02)_10%,rgba(6,18,40,0.28)_42%,rgba(6,18,40,0.82)_100%)]"></div>
+<div class="relative z-10 flex h-full flex-col justify-between p-6">
+<span class="inline-flex self-start rounded-full border border-white/16 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm">Absente&iacute;smo</span>
+<div>
+<h3 class="text-[1.7rem] font-black leading-[1.02] text-white">Menos faltas evit&aacute;veis</h3>
+<p class="mt-3 text-sm leading-6 text-white">Acesso r&aacute;pido ao cuidado ajuda a preservar a rotina da opera&ccedil;&atilde;o.</p>
+</div>
+</div>
+</article>
+<article class="group relative min-h-[430px] overflow-hidden rounded-[28px] border border-white/10 bg-brand-navy shadow-[0_24px_60px_rgba(6,18,40,0.18)]">
+<div aria-hidden="true" class="absolute inset-0 bg-[url('./imagens/roi-retencao.png')] bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"></div>
+<div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,40,0.02)_10%,rgba(6,18,40,0.28)_42%,rgba(6,18,40,0.82)_100%)]"></div>
+<div class="relative z-10 flex h-full flex-col justify-between p-6">
+<span class="inline-flex self-start rounded-full border border-white/16 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm">Reten&ccedil;&atilde;o</span>
+<div>
+<h3 class="text-[1.7rem] font-black leading-[1.02] text-white">Mais valor percebido</h3>
+<p class="mt-3 text-sm leading-6 text-white">Um benef&iacute;cio que entra na rotina fortalece v&iacute;nculo e perman&ecirc;ncia.</p>
+</div>
+</div>
+</article>
+<article class="group relative min-h-[430px] overflow-hidden rounded-[28px] border border-white/10 bg-brand-navy shadow-[0_24px_60px_rgba(6,18,40,0.18)]">
+<div aria-hidden="true" class="absolute inset-0 bg-[url('./imagens/roi-produtividade.png')] bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"></div>
+<div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,40,0.02)_10%,rgba(6,18,40,0.28)_42%,rgba(6,18,40,0.82)_100%)]"></div>
+<div class="relative z-10 flex h-full flex-col justify-between p-6">
+<span class="inline-flex self-start rounded-full border border-white/16 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm">Produtividade</span>
+<div>
+<h3 class="text-[1.7rem] font-black leading-[1.02] text-white">Mais estabilidade no dia a dia</h3>
+<p class="mt-3 text-sm leading-6 text-white">Cuidado facilitado ajuda a preservar energia, foco e performance.</p>
+</div>
+</div>
+</article>
+<article class="group relative min-h-[430px] overflow-hidden rounded-[28px] border border-white/10 bg-brand-navy shadow-[0_24px_60px_rgba(6,18,40,0.18)]">
+<div aria-hidden="true" class="absolute inset-0 bg-[url('./imagens/roi-presenteismo.png')] bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"></div>
+<div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,40,0.02)_10%,rgba(6,18,40,0.28)_42%,rgba(6,18,40,0.82)_100%)]"></div>
+<div class="relative z-10 flex h-full flex-col justify-between p-6">
+<span class="inline-flex self-start rounded-full border border-white/16 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-sm">Presente&iacute;smo</span>
+<div>
+<h3 class="text-[1.7rem] font-black leading-[1.02] text-white">Menos custo silencioso</h3>
+<p class="mt-3 text-sm leading-6 text-white">A empresa age antes que a queda de rendimento ganhe escala.</p>
+</div>
+</div>
+</article>
+</div>
+<div class="mt-10 text-center md:mt-12">
+<p class="text-lg font-semibold text-white md:text-2xl">Quando o cuidado entra na rotina, o retorno aparece na opera&ccedil;&atilde;o.</p>
+<a class="mt-6 inline-flex min-h-[54px] items-center justify-center rounded-[18px] bg-white px-7 text-sm font-semibold text-brand-navy shadow-[0_18px_36px_rgba(255,255,255,0.12)] transition hover:bg-white/92" href="#">Entender o impacto na pr&aacute;tica</a>
+</div>
+</div>
+</section>
+<!-- END: Differentials -->
+<!-- BEGIN: Impact -->
+<section class="bg-white py-16 md:py-24">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+<div class="relative overflow-hidden rounded-[32px] border border-white/30 bg-brand-navy shadow-[0_28px_80px_rgba(18,43,94,0.22)]">
+<div aria-hidden="true" class="absolute inset-0 bg-[url('./assets/impact-section-90.png')] bg-cover bg-center"></div>
+<div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,18,40,0.74)_0%,rgba(11,37,80,0.58)_34%,rgba(11,37,80,0.24)_58%,rgba(6,18,40,0.78)_100%)]"></div>
+<div aria-hidden="true" class="absolute inset-y-0 left-0 w-[20%] bg-[linear-gradient(90deg,rgba(255,255,255,0.16),transparent)] blur-2xl"></div>
+<div class="relative z-10 flex min-h-[640px] flex-col justify-end p-6 sm:p-8 md:p-10 lg:p-12">
+<div class="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-end">
+<div class="max-w-[680px]">
+<h2 class="text-4xl font-light leading-[1.04] text-white md:text-6xl">Sa&uacute;de digital com acesso r&aacute;pido, alta satisfa&ccedil;&atilde;o e jornada fluida</h2>
+<div class="mt-8 flex flex-wrap gap-3">
+<span class="inline-flex min-h-[32px] items-center rounded-full border border-white/80 px-4 text-sm font-medium text-white/90">+ CSAT de atendimento</span>
+<span class="inline-flex min-h-[32px] items-center rounded-full border border-white/80 px-4 text-sm font-medium text-white/90">24h pronto atendimento</span>
+<span class="inline-flex min-h-[32px] items-center rounded-full border border-white/80 px-4 text-sm font-medium text-white/90">5 minutos de espera</span>
+<span class="inline-flex min-h-[32px] items-center rounded-full border border-white/80 px-4 text-sm font-medium text-white/90">7 cliques at&eacute; a consulta</span>
+</div>
+</div>
+<div class="rounded-[28px] border border-white/14 bg-white/7 p-5 backdrop-blur-[8px] md:p-6">
+<div class="space-y-4 text-base leading-8 text-white">
+<p>A Gleebem estruturou uma experi&ecirc;ncia digital pensada para acesso r&aacute;pido e continuidade de cuidado, combinando pronto atendimento, telemedicina e uma jornada simples para o usu&aacute;rio.</p>
+<p>Com atendimento 24 horas, tempo m&eacute;dio de espera reduzido e poucos cliques at&eacute; a consulta, a opera&ccedil;&atilde;o ganha escala sem comprometer experi&ecirc;ncia, resolutividade e governan&ccedil;a assistencial.</p>
+<p>O resultado &eacute; uma sa&uacute;de corporativa mais acess&iacute;vel, com maior ades&atilde;o dos benefici&aacute;rios e mais valor percebido pela empresa.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Impact -->
+<!-- BEGIN: NR-01 Highlight -->
+<section class="bg-brand-charcoal py-16 md:py-24 overflow-hidden">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 md:gap-14 items-center">
+<div data-purpose="compliance-content">
+<span class="inline-flex items-center rounded-full border border-white/14 bg-white/8 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#8fe9e1]">NR-1</span>
+<h2 class="mt-6 text-white text-3xl md:text-5xl font-extrabold leading-tight tracking-[-0.03em] max-w-[12ch]">Mais suporte para estruturar a&ccedil;&otilde;es relacionadas &agrave; NR-1</h2>
+<p class="mt-6 max-w-[620px] text-base leading-8 text-white md:text-lg">A Gleebem ajuda a empresa a organizar melhor sua opera&ccedil;&atilde;o, acompanhar indicadores e apoiar a&ccedil;&otilde;es digitais ligadas &agrave; sa&uacute;de corporativa com mais clareza e praticidade.</p>
+<div class="mt-8 space-y-4">
+<div class="rounded-[22px] border border-white/10 bg-white/8 p-4 backdrop-blur-sm">
+<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8fe9e1]">Organiza&ccedil;&atilde;o</p>
+<p class="mt-2 text-white font-semibold leading-7">Estruture frentes, acompanhe prioridades e mantenha a opera&ccedil;&atilde;o mais clara para o time respons&aacute;vel.</p>
+</div>
+<div class="rounded-[22px] border border-white/10 bg-white/8 p-4 backdrop-blur-sm">
+<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8fe9e1]">Visibilidade</p>
+<p class="mt-2 text-white font-semibold leading-7">Re&uacute;na indicadores e acompanhe a execu&ccedil;&atilde;o das a&ccedil;&otilde;es em um fluxo mais simples de consultar.</p>
+</div>
+</div>
+<a class="mt-8 inline-flex min-h-[54px] items-center justify-center rounded-[18px] bg-brand-teal px-7 text-sm font-semibold text-white shadow-[0_18px_36px_rgba(35,181,167,0.18)] transition hover:bg-brand-teal/90" href="#">Entender o apoio &agrave; NR-1</a>
+</div>
+<div class="relative" data-purpose="compliance-mockup">
+<div aria-hidden="true" class="absolute -left-6 top-10 h-40 w-40 rounded-full bg-brand-teal/18 blur-3xl"></div>
+<div class="relative overflow-hidden rounded-[30px] border border-white/12 bg-[linear-gradient(180deg,#0b2444_0%,#102d53_100%)] p-4 shadow-[0_28px_80px_rgba(4,12,28,0.34)]">
+<div class="rounded-[24px] bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-4 md:p-5 backdrop-blur-sm">
+<div class="flex items-start justify-between gap-4">
+<div>
+<p class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8fe9e1]">Recursos da solu&ccedil;&atilde;o NR-1</p>
+<p class="mt-1 text-sm font-semibold text-white">Produto real para organizar a opera&ccedil;&atilde;o</p>
+</div>
+<div class="flex gap-2 pt-1">
+<span class="h-2.5 w-2.5 rounded-full bg-[#8fe9e1]"></span>
+<span class="h-2.5 w-2.5 rounded-full bg-white/35"></span>
+<span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+</div>
+</div>
+<div class="mt-4 rounded-[22px] bg-[#133355]/92 p-4 md:p-5">
+<p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8fe9e1]">Diagn&oacute;stico psicossocial digital</p>
+<p class="mt-2 text-sm leading-6 text-white">Mapeie sinais de risco com uma jornada estruturada.</p>
+<div class="mt-4 overflow-hidden rounded-[18px] border border-white/10 bg-white">
+<img alt="Screenshot principal da solu&ccedil;&atilde;o NR-1 Gleebem" class="w-full h-auto object-cover" src="./assets/nr1-screenshot-main.png"/>
+</div>
+</div>
+<div class="mt-4 grid gap-4 sm:grid-cols-[minmax(0,1fr)_210px] sm:items-start">
+<div class="rounded-[20px] bg-white/10 p-4">
+<p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8fe9e1]">Acompanhamento da opera&ccedil;&atilde;o</p>
+<p class="mt-2 text-sm leading-6 text-white">Visualize indicadores, prioridades e andamento das a&ccedil;&otilde;es.</p>
+</div>
+<div class="rounded-[20px] bg-white/10 p-3">
+<div class="overflow-hidden rounded-[16px] border border-white/10 bg-white">
+<div class="h-[152px] w-full bg-[url('./assets/nr1-screenshot-secondary.png')] bg-[length:165%] bg-[position:center_18%] bg-no-repeat"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: NR-01 Highlight -->
+<!-- BEGIN: Lead Form -->
+<section class="bg-brand-navy py-16 md:py-24" id="lead-form-section">
+<div class="max-w-[820px] mx-auto px-4 sm:px-6">
+<div class="overflow-hidden rounded-[32px] border border-white/10 bg-[linear-gradient(135deg,#0a2346_0%,#113468_52%,#163d75_100%)] shadow-[0_28px_80px_rgba(4,12,28,0.34)]">
+<div class="bg-white p-6 sm:p-8 md:p-10 lg:p-12">
+<div class="max-w-none">
+<div class="mb-6">
+<p class="text-[11px] font-bold uppercase tracking-[0.22em] text-brand-teal">Agendar conversa</p>
+<h3 class="mt-3 text-2xl font-black leading-tight text-brand-navy md:text-3xl">Receba uma demonstra&ccedil;&atilde;o da Gleebem</h3>
+<p class="mt-3 text-base leading-7 text-[#6b8098]">Preencha seus dados e o time entra em contato para entender o cen&aacute;rio da empresa e apresentar a solu&ccedil;&atilde;o.</p>
+</div>
+<form class="space-y-5">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-[#6b8098] uppercase tracking-[0.18em]">Nome completo</label>
+<input class="w-full rounded-[16px] border border-[#dbe6f1] bg-[#f8fbfe] px-4 py-3.5 text-brand-navy placeholder:text-[#91a7bd] focus:border-brand-blue focus:ring-brand-blue" placeholder="Seu nome" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-[#6b8098] uppercase tracking-[0.18em]">Empresa</label>
+<input class="w-full rounded-[16px] border border-[#dbe6f1] bg-[#f8fbfe] px-4 py-3.5 text-brand-navy placeholder:text-[#91a7bd] focus:border-brand-blue focus:ring-brand-blue" placeholder="Nome da empresa" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-[#6b8098] uppercase tracking-[0.18em]">E-mail corporativo</label>
+<input class="w-full rounded-[16px] border border-[#dbe6f1] bg-[#f8fbfe] px-4 py-3.5 text-brand-navy placeholder:text-[#91a7bd] focus:border-brand-blue focus:ring-brand-blue" placeholder="seu@email.com.br" type="email"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-[#6b8098] uppercase tracking-[0.18em]">Telefone</label>
+<input class="w-full rounded-[16px] border border-[#dbe6f1] bg-[#f8fbfe] px-4 py-3.5 text-brand-navy placeholder:text-[#91a7bd] focus:border-brand-blue focus:ring-brand-blue" placeholder="(00) 00000-0000" type="tel"/>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-[#6b8098] uppercase tracking-[0.18em]">Colaboradores</label>
+<select class="w-full rounded-[16px] border border-[#dbe6f1] bg-[#f8fbfe] px-4 py-3.5 text-brand-navy focus:border-brand-blue focus:ring-brand-blue">
+<option>10-50</option>
+<option>51-200</option>
+<option>201-500</option>
+<option>500+</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-[#6b8098] uppercase tracking-[0.18em]">Mensagem opcional</label>
+<textarea class="w-full rounded-[16px] border border-[#dbe6f1] bg-[#f8fbfe] px-4 py-3.5 text-brand-navy placeholder:text-[#91a7bd] focus:border-brand-blue focus:ring-brand-blue" placeholder="Conte um pouco sobre o momento da empresa." rows="4"></textarea>
+</div>
+<button class="w-full rounded-[18px] bg-brand-blue px-6 py-4 text-base font-bold text-white shadow-[0_18px_36px_rgba(30,109,235,0.24)] transition hover:bg-opacity-92" type="submit">
+            Agendar demonstra&ccedil;&atilde;o
+          </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Lead Form -->
+<!-- BEGIN: FAQ -->
+<section class="bg-white py-16 md:py-24">
+<div class="max-w-[800px] mx-auto px-4 sm:px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-4xl font-extrabold underline-teal pb-2">Tire suas d&uacute;vidas</h2>
+</div>
+<div class="space-y-4">
+<!-- Accordion Item 1 (Repeated 8 times structure) -->
+<details class="faq-item group border border-brand-navy/10 rounded-[24px] overflow-hidden bg-[#f8fbfe] shadow-[0_18px_40px_rgba(24,36,79,0.06)]">
+<summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 md:p-8 text-left">
+<span class="font-bold text-brand-navy text-lg md:text-xl">Quais modalidades a Gleebem oferece?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 md:px-8 md:pb-8">
+<div class="space-y-5 text-[15px] leading-7 text-[#5f7690]">
+<div>
+<p class="font-bold text-brand-navy">Pronto Atendimento Virtual do Einstein:</p>
+<p class="mt-1">Consultas m&eacute;dicas online, atrav&eacute;s de videochamada, com m&eacute;dicos do renomado Hospital Israelita Albert Einstein.</p>
+</div>
+<div>
+<p class="font-bold text-brand-navy">Agendamento com Psic&oacute;logos e Nutricionistas:</p>
+<p class="mt-1">Consultas online, atrav&eacute;s de videochamada, dispon&iacute;veis atrav&eacute;s de agendamento no app, com limite de consultas mensais, de acordo com o plano contratado.</p>
+</div>
+<div>
+<p class="font-bold text-brand-navy">Agendamento com M&eacute;dicos Especialistas:</p>
+<p class="mt-1">Consultas online, atrav&eacute;s de videochamada, dispon&iacute;veis atrav&eacute;s de agendamento no app, com diversas especialidades m&eacute;dicas e com limite de consultas mensais, de acordo com o plano contratado.</p>
+</div>
+<div>
+<p class="font-bold text-brand-navy">As especialidades dispon&iacute;veis s&atilde;o:</p>
+<p class="mt-1">Nutri&ccedil;&atilde;o, Psicologia, Psiquiatria, Ginecologia, Urologia, Cardiologia, Endocrinologia, Dermatologia, Gastroenterologia, Geriatria, Homeopatia, Neurologia, Nutrologia, Ortopedia, Traumatologia, Otorrinolaringologia, dentre outros.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Os planos da Gleebem atendem todas as empresas?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>Atendemos empresas que tenham a partir de 10 colaboradores.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Posso escolher o profissional de sa&uacute;de que serei atendido(a)?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>Se o atendimento for agendado, &eacute; poss&iacute;vel escolher o profissional de acordo com a sua disponibilidade. Se o atendimento for imediato, n&atilde;o &eacute; poss&iacute;vel realizar a escolha do profissional.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Preciso atualizar o plano se entrarem mais colaboradores na minha empresa?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>N&atilde;o necessariamente. O plano poder&aacute; ser o mesmo, basta cadastrar os novos colaboradores e o valor por vida ser&aacute; acrescentado no pagamento.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Existe alguma limita&ccedil;&atilde;o de uso?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>As limita&ccedil;&otilde;es podem surgir de acordo com o plano contratado. Se desejar um servi&ccedil;o extra, &eacute; s&oacute; agendar uma conversa com o time da Gleebem para rever o contrato.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Existe alguma car&ecirc;ncia para come&ccedil;ar a usar ap&oacute;s o cadastro?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>Nada de car&ecirc;ncia. A assist&ecirc;ncia m&eacute;dica online oferecida pela Gleebem &eacute; imediata ap&oacute;s o cadastro, ao contr&aacute;rio dos planos convencionais, que exigem um per&iacute;odo de espera de meses.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Os servi&ccedil;os da Gleebem tamb&eacute;m podem atender a fam&iacute;lia dos colaboradores?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>Sim, os servi&ccedil;os podem ser estendidos aos familiares dos colaboradores. Por&eacute;m, a empresa respons&aacute;vel pelo pagamento &agrave; Gleebem poder&aacute; decidir se far&aacute; o desconto do uso pelos familiares no contracheque do colaborador.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Sou colaborador, posso contratar individualmente para mim?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>N&atilde;o, mas voc&ecirc; pode indicar a Gleebem para sua empresa e ter acesso aos nossos servi&ccedil;os.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Tenho pouco conhecimento t&eacute;cnico, consigo usar o aplicativo?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>Com certeza. Desenvolvemos telas intuitivas para uma experi&ecirc;ncia otimizada. Em poucos cliques, voc&ecirc; ser&aacute; atendido(a) virtualmente por um m&eacute;dico, sem burocracia.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Como utilizar a Gleebem?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<div class="space-y-5">
+<div>
+<p class="font-bold text-brand-navy">Ap&oacute;s realizar login com CPF e Matr&iacute;cula, &eacute; s&oacute; seguir os passos para atendimento imediato:</p>
+<p class="mt-2">1. Escolha a op&ccedil;&atilde;o Atendimento Imediato;</p>
+<p>2. Selecione a especialidade desejada, Cl&iacute;nica Geral ou Pediatria, e depois toque em Iniciar;</p>
+<p>3. Ap&oacute;s tocar em Iniciar, voc&ecirc; entrar&aacute; na Sala de Espera, e em poucos minutos o profissional te convidar&aacute; a aceitar a consulta.</p>
+</div>
+<div>
+<p class="font-bold text-brand-navy">Para atendimento agendado com especialidades:</p>
+<p class="mt-2">1. Escolha a op&ccedil;&atilde;o Agende sua Consulta;</p>
+<p>2. Selecione a especialidade desejada e depois toque em Selecionar;</p>
+<p>3. Verifique os profissionais e hor&aacute;rios dispon&iacute;veis, em seguida toque em Agendar;</p>
+<p>4. Seu agendamento estar&aacute; dispon&iacute;vel no menu Hist&oacute;rico. No dia e hor&aacute;rio da consulta, &eacute; s&oacute; tocar em Acessar Consulta e voc&ecirc; entrar&aacute; na sala de espera;</p>
+<p>5. No hor&aacute;rio agendado, o profissional te convidar&aacute; a aceitar a consulta.</p>
+</div>
+</div>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">O colaborador ser&aacute; cobrado pela Gleebem por utilizar os servi&ccedil;os no aplicativo?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<p>N&atilde;o, nenhuma cobran&ccedil;a &eacute; feita diretamente ao usu&aacute;rio do app. O pagamento do plano &eacute; responsabilidade da empresa contratante que oferecer&aacute; a assist&ecirc;ncia m&eacute;dica online da Gleebem.</p>
+</div>
+</details>
+<details class="faq-item group border border-gray-100 rounded-card overflow-hidden bg-white">
+<summary class="w-full cursor-pointer list-none p-6 text-left flex justify-between items-center hover:bg-gray-50 transition">
+<span class="font-bold text-brand-navy">Posso usar a telemedicina em caso de emerg&ecirc;ncia?</span>
+<span class="text-brand-teal text-2xl font-light group-open:hidden">+</span>
+<span class="hidden text-brand-teal text-2xl font-light group-open:block">−</span>
+</summary>
+<div class="faq-answer px-6 pb-6 text-[15px] leading-7 text-[#5f7690] md:px-8 md:pb-8">
+<div class="space-y-4">
+<p>A telemedicina &eacute; recomendada para casos de baixa complexidade e n&atilde;o &eacute; apropriada para emerg&ecirc;ncias m&eacute;dicas.</p>
+<p>Caso voc&ecirc; esteja enfrentando uma emerg&ecirc;ncia m&eacute;dica, &eacute; importante entrar em contato imediatamente com os servi&ccedil;os de emerg&ecirc;ncia locais, como o SAMU, ou procurar o pronto-socorro mais pr&oacute;ximo.</p>
+<p>No entanto, se voc&ecirc; tiver d&uacute;vidas sobre a gravidade de uma situa&ccedil;&atilde;o ou necessidade de orienta&ccedil;&atilde;o m&eacute;dica, os profissionais estar&atilde;o dispon&iacute;veis para fornecer a orienta&ccedil;&atilde;o mais adequada.</p>
+<p><span class="font-bold text-brand-navy">Lembre-se:</span> a telemedicina n&atilde;o substitui o atendimento de emerg&ecirc;ncia presencial, mas pode ser uma op&ccedil;&atilde;o valiosa para avalia&ccedil;&atilde;o de sintomas agudos, consultas e acompanhamentos m&eacute;dicos rotineiros, bem como para a resolu&ccedil;&atilde;o de quest&otilde;es de sa&uacute;de de menor complexidade, de forma pr&aacute;tica e conveniente.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</section>
+<!-- END: FAQ -->
+<!-- BEGIN: App Download CTA -->
+<section class="bg-white pb-8 md:pb-12">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+<div class="relative overflow-hidden rounded-[32px] border border-white/20 bg-[linear-gradient(135deg,#0b2550_0%,#164c86_52%,#12b8c8_100%)] px-6 py-8 sm:px-8 md:px-10 md:py-10 shadow-[0_24px_70px_rgba(18,43,94,0.22)] lg:min-h-[430px]">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_top_center,rgba(255,255,255,0.16),transparent_24%),radial-gradient(circle_at_bottom_left,rgba(8,20,46,0.22),transparent_30%),linear-gradient(90deg,rgba(7,24,50,0.18),transparent_45%)]"></div>
+<div aria-hidden="true" class="absolute bottom-[-4%] right-[-10%] top-[-8%] hidden w-[54%] rounded-[28px] bg-[url('./assets/mockup-app-gleebem.png')] bg-[length:192%] bg-[position:13%_42%] bg-no-repeat lg:block"></div>
+<div aria-hidden="true" class="absolute right-[14%] top-[8%] hidden h-[58%] w-[18%] rounded-full bg-[#8cecf5]/20 blur-3xl lg:block"></div>
+<div class="relative z-10 max-w-[560px] lg:py-8">
+<span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.22em] text-white/80">App Gleebem</span>
+<h2 class="mt-5 text-3xl font-extrabold leading-tight text-white md:text-5xl">Sua sa&uacute;de ainda mais conectada no nosso app</h2>
+<p class="mt-5 max-w-[520px] text-base leading-7 text-white md:text-lg">Baixe o aplicativo Gleebem para acompanhar sua jornada de cuidado com mais praticidade, agendamentos simples e uma experi&ecirc;ncia digital alinhada &agrave; sua rotina.</p>
+<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+<a class="inline-flex min-h-[58px] items-center justify-center rounded-[24px] border border-white/20 bg-white/12 px-6 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.12)] backdrop-blur-sm transition hover:bg-white/18" href="https://apps.apple.com/br/app/conexa-saúde/id1476749720" rel="noopener" target="_blank">Baixe na App Store</a>
+<a class="inline-flex min-h-[58px] items-center justify-center rounded-[24px] border border-white/20 bg-white/12 px-6 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.12)] backdrop-blur-sm transition hover:bg-white/18" href="https://play.google.com/store/apps/details?id=br.com.conexasaude&amp;hl=pt_BR&amp;gl=US" rel="noopener" target="_blank">Baixe no Google Play</a>
+</div>
+<div class="mt-8 flex flex-col gap-4 text-white sm:flex-row sm:items-center sm:gap-8">
+<div>
+<p class="text-sm font-medium text-white/70">+37 mil avalia&ccedil;&otilde;es</p>
+<div class="mt-2 flex items-center gap-3">
+<span class="text-base tracking-[0.22em] text-[#9ff3ff]">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+<span class="text-base font-semibold">4.6</span>
+</div>
+</div>
+<div class="flex items-center">
+<div class="flex -space-x-3">
+<img alt="Usu&aacute;rio do app Gleebem" class="h-11 w-11 rounded-full border-2 border-[#123b68] object-cover" src="https://framerusercontent.com/images/FosSYMohX4CSs9LTlt1t6KIcGZQ.jpg?width=120&amp;height=120"/>
+<img alt="Usu&aacute;ria do app Gleebem" class="h-11 w-11 rounded-full border-2 border-[#123b68] object-cover" src="https://framerusercontent.com/images/FubWUsAQwf74LtiDHxS1con9kY.jpg?width=120&amp;height=120"/>
+<img alt="Paciente Gleebem" class="h-11 w-11 rounded-full border-2 border-[#123b68] object-cover" src="https://framerusercontent.com/images/hjtj1DEnAyxk7gezqO5IQ06Nhs.jpg?width=120&amp;height=120"/>
+</div>
+<span class="ml-4 text-sm text-white/70">Experi&ecirc;ncia bem avaliada por pacientes e usu&aacute;rios.</span>
+</div>
+</div>
+<div class="relative mt-10 min-h-[280px] overflow-hidden lg:hidden">
+<div class="absolute inset-x-[-8%] bottom-[-8%] top-[12%] rounded-full bg-[radial-gradient(circle,rgba(140,236,245,0.38),transparent_62%)] blur-3xl"></div>
+<div aria-hidden="true" class="absolute bottom-[-8%] left-[16%] right-[-24%] top-[-4%] bg-[url('./assets/mockup-app-gleebem.png')] bg-[length:180%] bg-[position:10%_40%] bg-no-repeat sm:left-[26%] sm:right-[-18%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: App Download CTA -->
+<!-- BEGIN: Footer -->
+<footer class="border-t border-white/5 bg-brand-navy-dark text-white py-16 md:py-20">
+<div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+<div class="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,0.8fr))]">
+<div data-purpose="footer-brand">
+<img alt="Gleebem" class="h-9 w-auto" src="./assets/logo-gleebem-horizontal-branca.png"/>
+<p class="mt-6 max-w-[320px] text-sm leading-7 text-white/64">Benef&iacute;cio de sa&uacute;de online para empresas que querem ampliar acesso ao cuidado com mais clareza operacional.</p>
+<div class="mt-7 flex flex-wrap gap-3">
+<a class="inline-flex min-h-[38px] items-center rounded-full border border-white/12 px-4 text-sm font-medium text-white/84 transition hover:border-brand-teal hover:text-brand-teal" href="#">LinkedIn</a>
+<a class="inline-flex min-h-[38px] items-center rounded-full border border-white/12 px-4 text-sm font-medium text-white/84 transition hover:border-brand-teal hover:text-brand-teal" href="#">Instagram</a>
+</div>
+</div>
+<div data-purpose="footer-links">
+<h5 class="text-sm font-bold uppercase tracking-[0.18em] text-white/82">Solu&ccedil;&otilde;es</h5>
+<ul class="mt-6 space-y-4 text-sm text-white/60">
+<li><a class="transition hover:text-brand-teal" href="#">Telemedicina</a></li>
+<li><a class="transition hover:text-brand-teal" href="#">NR-1</a></li>
+<li><a class="transition hover:text-brand-teal" href="#">App whitelabel</a></li>
+<li><a class="transition hover:text-brand-teal" href="#">Gest&atilde;o operacional</a></li>
+</ul>
+</div>
+<div data-purpose="footer-links">
+<h5 class="text-sm font-bold uppercase tracking-[0.18em] text-white/82">Empresa</h5>
+<ul class="mt-6 space-y-4 text-sm text-white/60">
+<li><a class="transition hover:text-brand-teal" href="#">Sobre a Gleebem</a></li>
+<li><a class="transition hover:text-brand-teal" href="#">Como funciona</a></li>
+<li><a class="transition hover:text-brand-teal" href="#">Contato</a></li>
+<li><a class="transition hover:text-brand-teal" href="#lead-form-section">Agendar demonstra&ccedil;&atilde;o</a></li>
+</ul>
+</div>
+<div data-purpose="footer-app">
+<h5 class="text-sm font-bold uppercase tracking-[0.18em] text-white/82">Aplicativo</h5>
+<p class="mt-6 max-w-[220px] text-sm leading-7 text-white/60">Baixe o app Gleebem e acompanhe a jornada de cuidado com mais praticidade.</p>
+<div class="mt-6 space-y-3">
+<a class="inline-flex min-h-[46px] w-full max-w-[190px] items-center rounded-[16px] border border-white/12 bg-white/6 px-4 text-sm font-medium text-white/88 transition hover:border-white/22 hover:bg-white/10" href="https://apps.apple.com/br/app/conexa-saúde/id1476749720" rel="noopener" target="_blank">Baixar na App Store</a>
+<a class="inline-flex min-h-[46px] w-full max-w-[190px] items-center rounded-[16px] border border-white/12 bg-white/6 px-4 text-sm font-medium text-white/88 transition hover:border-white/22 hover:bg-white/10" href="https://play.google.com/store/apps/details?id=br.com.conexasaude&amp;hl=pt_BR&amp;gl=US" rel="noopener" target="_blank">Baixar no Google Play</a>
+</div>
+</div>
+</div>
+<div class="mt-12 flex flex-col gap-4 border-t border-white/6 pt-8 text-xs text-white/42 sm:flex-row sm:items-center sm:justify-between">
+<p>&copy; 2024 Gleebem Sa&uacute;de Digital LTDA. Todos os direitos reservados.</p>
+<div class="flex gap-4 sm:gap-6">
+<a class="transition hover:text-white/80" href="#">Privacidade</a>
+<a class="transition hover:text-white/80" href="#">Termos de uso</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+<script>
+  (function () {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sections = document.querySelectorAll('header, section, footer');
+
+    sections.forEach(function (section) {
+      const revealTargets = section.querySelectorAll('h1, h2, h3, p, article, form, details, button, a.inline-flex, .rounded-\\[28px\\], .rounded-\\[24px\\], .rounded-card, .partner-logo-card, [data-purpose]');
+      let delay = 0;
+
+      revealTargets.forEach(function (el) {
+        if (el.closest('details') && !el.matches('details')) return;
+        if (el.hasAttribute('data-reveal')) return;
+
+        const tag = el.tagName.toLowerCase();
+        const mode = tag === 'h1' || tag === 'h2' ? 'soft' : tag === 'form' ? 'zoom' : 'soft';
+        el.setAttribute('data-reveal', mode);
+        el.style.setProperty('--reveal-delay', delay + 'ms');
+        delay = Math.min(delay + 45, 220);
+
+        if (el.matches('article, .rounded-\\[28px\\], .rounded-\\[24px\\], .rounded-card, details')) {
+          el.classList.add('motion-card');
+        }
+        if (el.matches('button, a.inline-flex')) {
+          el.classList.add('motion-button');
+        }
+      });
+    });
+
+    if (prefersReducedMotion) {
+      document.querySelectorAll('[data-reveal]').forEach(function (el) {
+        el.classList.add('reveal-visible');
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -8% 0px'
+    });
+
+    document.querySelectorAll('[data-reveal]').forEach(function (el) {
+      observer.observe(el);
+    });
+  })();
+</script>
+<script>
+  (function () {
+    const items = document.querySelectorAll('details.faq-item');
+    if (!items.length) return;
+
+    items.forEach(function (item) {
+      const answer = item.querySelector('.faq-answer');
+      if (!answer) return;
+
+      answer.style.height = '0px';
+      answer.style.opacity = '0';
+      answer.style.transform = 'translateY(-8px)';
+
+      item.addEventListener('toggle', function () {
+        if (item.open) {
+          answer.style.height = '0px';
+          answer.style.opacity = '0';
+          answer.style.transform = 'translateY(-8px)';
+
+          requestAnimationFrame(function () {
+            answer.style.height = answer.scrollHeight + 'px';
+            answer.style.opacity = '1';
+            answer.style.transform = 'translateY(0)';
+          });
+
+          const onOpenEnd = function (event) {
+            if (event.propertyName !== 'height') return;
+            if (item.open) answer.style.height = 'auto';
+            answer.removeEventListener('transitionend', onOpenEnd);
+          };
+
+          answer.addEventListener('transitionend', onOpenEnd);
+          return;
+        }
+
+        answer.style.height = answer.scrollHeight + 'px';
+        answer.style.opacity = '1';
+        answer.style.transform = 'translateY(0)';
+
+        requestAnimationFrame(function () {
+          answer.style.height = '0px';
+          answer.style.opacity = '0';
+          answer.style.transform = 'translateY(-8px)';
+        });
+      });
+    });
+  })();
+</script>
+<script>
+  (function () {
+    const track = document.querySelector('[data-proof-track]');
+    if (!track) return;
+
+    const getStep = () => {
+      const card = track.querySelector('.proof-testimonial-card');
+      if (!card) return 320;
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '16');
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const prev = document.querySelector('.proof-prev');
+    const next = document.querySelector('.proof-next');
+
+    if (prev) {
+      prev.addEventListener('click', function () {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+    }
+
+    if (next) {
+      next.addEventListener('click', function () {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+    }
+  })();
+</script>
+</body></html>
+
